@@ -19,7 +19,6 @@ object TimelineEntryHookFingerprint:MethodFingerprint(
 )
 
 @Patch(
-    name = "Hook for timeline entry",
     compatiblePackages = [CompatiblePackage("com.twitter.android")],
 )
 object TimelineEntryHookPatch:BytecodePatch(
