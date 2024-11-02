@@ -40,6 +40,8 @@ object NativeDownloaderPatch : BytecodePatch(
         ShareMenuButtonHook,
     ),
 ) {
+    var offset: Boolean = false
+
     override fun execute(context: BytecodeContext) {
         val result =
             ShareMenuButtonFuncCallFingerprint.result
@@ -100,5 +102,6 @@ object NativeDownloaderPatch : BytecodePatch(
         ShareMenuButtonInitHook.setButtonIcon(buttonReference, "ic_vector_incoming")
 
         SettingsStatusLoadFingerprint.enableSettings("nativeDownloader")
+        offset = true
     }
 }
