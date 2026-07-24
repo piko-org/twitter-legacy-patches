@@ -4,16 +4,17 @@
  * See the included NOTICE file for GPLv3 §7(b) terms that apply to this code.
  */
 
-package app.crimera.patches.twitter.entity
+package app.crimera.patches.twitter.entity.tweet
 
+import app.crimera.patches.twitter.entity.tweetInfo.TweetInfoObjectFingerprint
 import app.crimera.utils.changeFirstString
 import app.crimera.utils.changeStringAt
-import app.crimera.utils.getMethodName
-import app.morphe.patcher.extensions.InstructionExtensions.instructions
+import app.crimera.utils.extensionToClassName
+import app.crimera.utils.fieldExtractor
+import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.util.getReference
-import app.morphe.util.indexOfFirstInstruction
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
@@ -35,6 +36,14 @@ val tweetEntityPatch =
 
             val tweetObjectMethods = TweetObjectFingerprint.classDef.methods
 
+            val getTextObjectFromTweetObjectMethodName =
+                tweetObjectMethods
+                    .first {
+                        it.returnType ==
+                            GetTextFromTextObjectFingerprint.classDef.type
+                    }.name
+            TweetShortTextFingerprint.changeFirstString(getTextObjectFromTweetObjectMethodName)
+
             val getTweetUserIdMethod =
                 tweetObjectMethods
                     .first { it.returnType == "J" }
@@ -55,13 +64,13 @@ val tweetEntityPatch =
                             Opcode.RETURN_OBJECT,
                         )
                 } ?: throw PatchException("getMediaObject not found")
-            TweetMediaFingerprint.changeFirstString(getMediaObjectMethod.name)
+            TweetExtMediaEntitiesListFingerprint.changeFirstString(getMediaObjectMethod.name)
 
             val extMediaListField =
                 TweetMediaEntityClassFingerprint.classDef.fields
                     .first { it.type.contains("List") }
                     .name
-            TweetMediaFingerprint.changeStringAt(1, extMediaListField)
+            TweetExtMediaEntitiesListFingerprint.changeStringAt(1, extMediaListField)
 
             val getNoteTweetMethod =
                 tweetObjectMethods
@@ -76,16 +85,18 @@ val tweetEntityPatch =
                     .name
             TweetLongTextFingerprint.changeStringAt(1, longTextField)
 
-            QuotedViewSetAccessibilityFingerprint.method.apply {
-                val newInstanceIndex = indexOfFirstInstruction(Opcode.NEW_INSTANCE)
-                val invokeVirtualRangeInst =
-                    instructions.last { it.opcode == Opcode.INVOKE_VIRTUAL_RANGE && it.location.index < newInstanceIndex }
-                TweetShortTextFingerprint
-                    .changeFirstString(
-                        QuotedViewSetAccessibilityFingerprint.getMethodName(
-                            invokeVirtualRangeInst.location.index,
-                        ),
-                    )
+            TweetInfoObjectFingerprint.apply {
+                val langStrIndex = stringMatches[1].index
+                method.apply {
+                    val className = extensionToClassName(getInstruction(langStrIndex + 1).fieldExtractor().definingClass)
+                    val infoField =
+                        TweetObjectFingerprint.classDef.fields
+                            .first {
+                                it.type == className
+                            }.name
+
+                    TweetInfoFingerprint.changeFirstString(infoField)
+                }
             }
         }
     }

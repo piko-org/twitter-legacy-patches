@@ -4,12 +4,11 @@
  * See the included NOTICE file for GPLv3 §7(b) terms that apply to this code.
  */
 
-package app.crimera.patches.twitter.entity
+package app.crimera.patches.twitter.entity.extMedia
 
 import app.crimera.utils.changeFirstString
 import app.crimera.utils.changeStringAt
 import app.crimera.utils.getFieldName
-import app.crimera.utils.getMethodName
 import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.util.indexOfFirstInstruction
@@ -27,14 +26,14 @@ val extMediaEntityPatch =
                     MediaOptionSheetMediaListVideoDownloaderImplDownloadMethodFingerprint.getFieldName(
                         firstIGetObjectIndex,
                     )
-                ExtMediaHighResVideoFingerprint.changeFirstString(videoInfoFieldName)
+                ExtMediaGetVideosFingerprint.changeFirstString(videoInfoFieldName)
 
                 val secondIGetObjectIndex = indexOfFirstInstruction(firstIGetObjectIndex + 1, Opcode.IGET_OBJECT)
                 val videoVariantsFieldName =
                     MediaOptionSheetMediaListVideoDownloaderImplDownloadMethodFingerprint.getFieldName(
                         secondIGetObjectIndex,
                     )
-                ExtMediaHighResVideoFingerprint.changeStringAt(1, videoVariantsFieldName)
+                ExtMediaGetVideosFingerprint.changeStringAt(1, videoVariantsFieldName)
             }
 
             // ------------
@@ -49,5 +48,13 @@ val extMediaEntityPatch =
                 )
             ExtMediaGetImageFingerprint.changeFirstString(imageFieldName)
 // ------------
+            val mediaResolutionFieldName =
+                ExtMediaGetSensitiveMediaCategoriesFingerprint.classDef.fields
+                    .first {
+                        it.type ==
+                            MediaResolutionToStringFingerprint.classDef.type
+                    }.name
+
+            ExtMediaHighResolutionFingerprint.changeFirstString(mediaResolutionFieldName)
         }
     }
