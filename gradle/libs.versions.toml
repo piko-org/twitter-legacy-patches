@@ -6,8 +6,6 @@ smali = "a68ae1212f"
 gson = "2.15.0"
 annotation = "1.9.1"
 appcompat = "1.7.1"
-media3 = "1.11.0"
-shadow = "9.6.1"
 # Keep the published coordinate; settings.gradle.kts substitutes the sibling source in composite builds.
 piko-library = "0.11.0-dev.2"
 
@@ -21,9 +19,6 @@ piko-extension-library = { module = "app.crimera:piko-extension-library", versio
 annotation = { module = "androidx.annotation:annotation", version.ref = "annotation" }
 appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "appcompat" }
 gson = { module = "com.google.code.gson:gson", version.ref = "gson" }
-media3-muxer = { module = "androidx.media3:media3-muxer", version.ref = "media3" }
-media3-extractor = { module = "androidx.media3:media3-extractor", version.ref = "media3" }
 
 [plugins]
 android-library = { id = "com.android.library" }
-shadow = { id = "com.gradleup.shadow", version.ref = "shadow" }

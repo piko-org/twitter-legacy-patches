@@ -17,12 +17,12 @@ configurations.configureEach {
 
 patches {
     about {
-        name = "Piko"
-        description = "Morphe patches focused on Twitter, NewX and Instagram"
-        source = "git@github.com:crimera/piko.git"
+        name = "Piko Twitter Legacy"
+        description = "Morphe patches for the legacy Twitter app"
+        source = "git@github.com:piko-org/twitter-legacy-patches.git"
         author = "crimera"
         contact = "na"
-        website = "https://github.com/crimera/piko"
+        website = "https://github.com/piko-org/twitter-legacy-patches"
         license = "GNU General Public License v3.0"
     }
 }
@@ -51,15 +51,7 @@ dependencies {
 
 tasks {
     processResources {
-        dependsOn(":extensions:instagram:generateRecommendedFlags")
-        from(rootProject.file("docs/mappings/recommended_flags")) {
-            include("*.json")
-            into("instagram/recommended_flags")
-        }
         from(rootProject.file("NOTICE"))
-        from(rootProject.file("extensions/instagram/src/main/java/app/morphe/extension/instagram/theme/mcu/LICENSE")) {
-            into("licenses/material-color-utilities")
-        }
     }
 
     matching { it.name == "check" || it.name == "buildAndroid" || it.name == "jar" }.configureEach {

@@ -6,11 +6,11 @@ body:
   - type: markdown
     attributes:
       value: |
-        Search [open and closed issues](https://github.com/crimera/piko/issues?q=is%3Aissue) before posting.
+        Search [open and closed issues](https://github.com/piko-org/twitter-legacy-patches/issues?q=is%3Aissue) before posting.
         Report one bug per issue. Keep the title prefix unchanged.
 
-        Check that the bug still occurs with the latest [release or pre-release](https://github.com/crimera/piko/releases)
-        on a [supported app version](https://github.com/crimera/piko/blob/dev/README.md#%EF%B8%8F-patch-details).
+        Check that the bug still occurs with the latest [release or pre-release](https://github.com/piko-org/twitter-legacy-patches/releases)
+        on a [supported app version](https://github.com/piko-org/twitter-legacy-patches/blob/dev/README.md#%EF%B8%8F-patch-details).
 
   - type: input
     id: app-version

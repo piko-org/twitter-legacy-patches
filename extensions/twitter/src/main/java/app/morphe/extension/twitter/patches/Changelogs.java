@@ -30,8 +30,8 @@ import app.morphe.extension.twitter.Pref;
 
 public class Changelogs {
     private static final String CHANGELOG_URL = "https://raw.githubusercontent.com";
-    private static final String CHANGELOG_ROUTE_MAIN = "/crimera/piko/refs/heads/main/CHANGELOG.md";
-    private static final String CHANGELOG_ROUTE_DEV = "/crimera/piko/refs/heads/dev/CHANGELOG.md";
+    private static final String CHANGELOG_ROUTE_MAIN = "/piko-org/twitter-legacy-patches/refs/heads/main/CHANGELOG.md";
+    private static final String CHANGELOG_ROUTE_DEV = "/piko-org/twitter-legacy-patches/refs/heads/dev/CHANGELOG.md";
     private static final String patchVersion = Utils.getPatchesReleaseVersion();
     private static String latestChangelogVersion = Pref.getLatestChangelogVersion();
 

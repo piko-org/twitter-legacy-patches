@@ -2,7 +2,7 @@
 
 <!--
 Please read the contribution guidelines before opening a PR:
-https://github.com/crimera/piko/blob/dev/CONTRIBUTING.md
+https://github.com/piko-org/twitter-legacy-patches/blob/dev/CONTRIBUTING.md
 
 New features and major changes to existing features should be discussed
 with maintainers before you start coding:

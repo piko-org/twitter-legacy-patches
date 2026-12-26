@@ -1,8 +1,8 @@
-# Contributing to Piko
+# Contributing to Piko Twitter Legacy
 
 ## New patches and features
 
-Before working on a new patch or feature for Twitter, NewX or Instagram, check
+Before working on a new patch or feature, check
 [Discussions](https://github.com/crimera/piko/discussions) for an existing thread or start one.
 Explain the use case and your proposed implementation so maintainers can give feedback.
 The same applies to major changes to existing features.

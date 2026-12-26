@@ -6,7 +6,6 @@
 
 package app.crimera.patches.twitter.timeline.disableAutoScroll
 
-import app.crimera.patches.instagram.utils.typeReference
 import app.crimera.patches.twitter.misc.settings.settingsPatch
 import app.crimera.patches.twitter.utils.Constants.COMPATIBILITY_X
 import app.crimera.patches.twitter.utils.Constants.PATCHES_DESCRIPTOR
@@ -180,7 +179,8 @@ private object TimelineInstructionParserFingerprint : Fingerprint(
 internal fun preserveTimelineCache(forYouType: Int) {
     val response = TimelineResponseFingerprint
     val factory = HomeRequestFactoryFingerprint.method
-    val cacheClass = TimelineInstructionParserFingerprint.instructionMatches.last().typeReference
+    val cacheClass = TimelineInstructionParserFingerprint.instructionMatches.last()
+        .instruction.getReference<TypeReference>()!!.type
     if (response.method.instructions.count {
             it.opcode == Opcode.INSTANCE_OF && it.getReference<TypeReference>()?.type == cacheClass
         } != 1

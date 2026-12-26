@@ -23,13 +23,11 @@ internal val checkCompatibilityPatch = patch(
 
 #####################################
 
-Do not select the old X patches for NewX.
+These patches are only for the legacy Twitter app.
 
-Only version 12.19.1-release.0 is compatible with "Old patches". Version ${packageMetadata.versionName} is a NewX.
+Only version 12.19.1-release.0 is supported. Version ${packageMetadata.versionName} is a NewX.
 
-Please deselect all "Old patches". Select only "NewX:" patches.
-
-Morphe Manager remembers the selection of old patches. Reset to default from "Selections" (🔖) > "Recommended patches".
+To patch NewX, use the Piko patches instead: https://github.com/crimera/piko
 
 #####################################
 """

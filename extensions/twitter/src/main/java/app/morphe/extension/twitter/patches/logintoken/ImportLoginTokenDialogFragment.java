@@ -51,7 +51,7 @@ public class ImportLoginTokenDialogFragment extends DialogFragment {
                     startActivityForResult(intent, PICK_FILE_REQUEST_CODE);
                 }
                 case 2 -> { // About this feature
-                    String url = "https://github.com/crimera/piko/blob/dev/docs/about_login_token_patch.md";
+                    String url = "https://github.com/piko-org/twitter-legacy-patches/blob/dev/docs/about_login_token_patch.md";
                     Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
                     startActivity(intent);
                 }

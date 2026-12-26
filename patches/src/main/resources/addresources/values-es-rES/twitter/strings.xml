@@ -401,7 +401,7 @@ ADVERTENCIA: Los tokens exportados son información altamente confidencial.
 Si alguien tiene este token, podrá acceder libremente a tu cuenta hasta que cierres la sesión.
 
 Para más detalles, consulta esta página:
-https://github.com/crimera/piko/blob/dev/docs/about_login_token_patch.md
+https://github.com/piko-org/twitter-legacy-patches/blob/dev/docs/about_login_token_patch.md
 Se recomienda leerla antes de usar esta función. Incluye información importante, como la forma de importar tokens."</string>
     <string name="piko_login_token_select_account">Seleccione una cuenta:</string>
     <string name="piko_login_token_export_copy_to_clipboard">Copiar al portapapeles</string>
