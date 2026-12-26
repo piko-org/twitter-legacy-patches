@@ -74,7 +74,7 @@ To patch with Twitter version 11.88 to 12.4, you must include patches from anoth
 ## ⚙️ Patch Details
 
 <!-- PATCHES_START -->
-> **[v3.13.0](https://github.com/crimera/piko/releases/tag/v3.13.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;77 patches total
+> **[v3.13.1-dev.1](https://github.com/piko-org/twitter-legacy-patches/releases/tag/v3.13.1-dev.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;77 patches total
 <details>
 <summary>📦 Twitter&nbsp;&nbsp;•&nbsp;&nbsp;77 patches</summary>
 <br>

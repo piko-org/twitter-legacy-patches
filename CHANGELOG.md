@@ -1,3 +1,5 @@
+## [3.13.1-dev.1](https://github.com/piko-org/twitter-legacy-patches/compare/v3.13.0...v3.13.1-dev.1) (2026-12-26)
+
 ## [3.13.0](https://github.com/crimera/piko/compare/v3.12.0...v3.13.0) (2026-12-24)
 
 ### 🐛 Bug Fixes
