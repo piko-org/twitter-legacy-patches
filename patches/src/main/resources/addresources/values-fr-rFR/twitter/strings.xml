@@ -401,7 +401,7 @@ Ne les partagez jamais avec qui que ce soit !
 Si quelqu'un obtient ce jeton, il peut accéder librement à votre compte jusqu'à ce que vous vous déconnectiez de la session.
 
 Pour plus de détails, veuillez consulter cette page :
-https://github.com/piko-org/twitter-legacy-patches/blob/dev/docs/about_login_token_patch.md
+https://github.com/crimera/piko/blob/dev/docs/about_login_token_patch.md
 
 Il est recommandé de la lire avant d'utiliser cette fonctionnalité. Elle contient des informations importantes, notamment sur la manière d'importer des jetons."</string>
     <string name="piko_login_token_select_account">Sélectionnez un compte:</string>

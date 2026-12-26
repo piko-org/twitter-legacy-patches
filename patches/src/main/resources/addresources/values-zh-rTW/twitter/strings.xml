@@ -401,7 +401,7 @@
 若他人取得此權杖，他們便能自由存取您的帳戶，直到您登出該工作階段為止。
 
 詳細資訊請參考此頁面：
-https://github.com/piko-org/twitter-legacy-patches/blob/dev/docs/about_login_token_patch.md
+https://github.com/crimera/piko/blob/dev/docs/about_login_token_patch.md
 建議在使用此功能前閱讀該說明，其中包含權杖匯入方式等重要資訊。"</string>
     <string name="piko_login_token_select_account">選擇帳戶：</string>
     <string name="piko_login_token_export_copy_to_clipboard">複製到剪貼簿</string>
