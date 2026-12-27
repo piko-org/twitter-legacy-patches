@@ -6,6 +6,11 @@ on:
     branches:
       - main
 
+# A release on main back-merges into dev, so never run two releases at once.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
 jobs:
   release:
     name: Release
@@ -14,6 +19,9 @@ jobs:
       packages: write
       id-token: write
       attestations: write
+      # semantic-release opens and closes its own failure issues, and labels released ones.
+      issues: write
+      pull-requests: write
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
