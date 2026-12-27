@@ -1,3 +1,9 @@
+## [3.13.1](https://github.com/piko-org/twitter-legacy-patches/compare/v3.13.0...v3.13.1) (2026-12-27)
+
+### 🐛 Bug Fixes
+
+* **Twitter:** Remove the "Old patches" group and NewX compatibility error ([22c59a9](https://github.com/piko-org/twitter-legacy-patches/commit/22c59a9cc0acc6ea7c5d354badde3afcd510ddcc))
+
 ## [3.13.1-dev.1](https://github.com/piko-org/twitter-legacy-patches/compare/v3.13.0...v3.13.1-dev.1) (2026-12-26)
 
 ## [3.13.0](https://github.com/crimera/piko/compare/v3.12.0...v3.13.0) (2026-12-24)
