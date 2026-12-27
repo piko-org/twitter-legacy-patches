@@ -28,7 +28,6 @@ val customizePostFontSize =
         name = "Customise post font size",
     ) {
         compatibleWith(COMPATIBILITY_X)
-        category("Old patches")
         dependsOn(settingsPatch)
 
         execute {

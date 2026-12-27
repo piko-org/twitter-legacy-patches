@@ -21,7 +21,6 @@ val removeViewCountPatch =
         description = "Removes the view count from the bottom of tweets",
     ) {
         compatibleWith(COMPATIBILITY_X)
-        category("Old patches")
         dependsOn(featureFlagPatch, settingsPatch)
         execute {
 

@@ -39,7 +39,6 @@ val clearTrackingParamsPatch =
         default = true,
     ) {
         compatibleWith(COMPATIBILITY_X)
-        category("Old patches")
         dependsOn(settingsPatch)
 
         execute {

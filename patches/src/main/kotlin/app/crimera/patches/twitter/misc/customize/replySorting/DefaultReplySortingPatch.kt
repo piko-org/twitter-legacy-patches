@@ -41,7 +41,6 @@ val defaultReplySortingPatch =
         name = "Customize default reply sorting",
     ) {
         compatibleWith(COMPATIBILITY_X)
-        category("Old patches")
         dependsOn(settingsPatch)
 
         execute {

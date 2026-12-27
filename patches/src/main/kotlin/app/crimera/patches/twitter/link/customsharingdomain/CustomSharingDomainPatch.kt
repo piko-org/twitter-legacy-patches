@@ -22,7 +22,6 @@ val customSharingDomainPatch =
         description = "Allows for using domains like fxtwitter when sharing tweets/posts.",
     ) {
         compatibleWith(COMPATIBILITY_X)
-        category("Old patches")
         dependsOn(settingsPatch, handleModernShareSheetLinks)
         execute {
 

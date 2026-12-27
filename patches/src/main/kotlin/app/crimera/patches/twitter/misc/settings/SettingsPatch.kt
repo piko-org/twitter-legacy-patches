@@ -16,6 +16,7 @@ import app.crimera.patches.twitter.utils.Constants.ACTIVITY_SETTINGS_CLASS
 import app.crimera.patches.twitter.utils.Constants.DEEPLINK_HOOK_CLASS
 import app.crimera.patches.twitter.utils.Constants.SSTS_DESCRIPTOR
 import app.crimera.patches.twitter.utils.Constants.UTILS_DESCRIPTOR
+import app.crimera.patches.twitter.utils.versionCheckPatch
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
@@ -49,7 +50,7 @@ val settingsPatch =
         description = "Adds settings",
     ) {
         dependsOn(
-            checkCompatibilityPatch,
+            versionCheckPatch,
             sharedExtensionPatch,
             settingsResourcePatch,
             redirectBMTab,

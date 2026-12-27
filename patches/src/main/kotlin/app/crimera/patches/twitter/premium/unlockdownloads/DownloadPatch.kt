@@ -59,7 +59,6 @@ val downloadPatch =
         description = "Unlocks the ability to download videos and gifs from Twitter",
     ) {
         compatibleWith(COMPATIBILITY_X)
-        category("Old patches")
         dependsOn(settingsPatch)
 
         execute {
