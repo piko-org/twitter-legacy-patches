@@ -55,7 +55,7 @@ public class ExportLoginTokenFragment extends Fragment {
 
         Spinner spinner = view.findViewById(ResourceUtils.getIdentifier(ResourceType.ID, "spinner"));
         AccountManager accountManager = AccountManager.get(getContext());
-        Account[] accounts = accountManager.getAccountsByType("com.twitter.android.auth.login");
+        Account[] accounts = accountManager.getAccountsByType(ResourceUtils.getString("account_type"));
         AccountArrayAdapter arrayAdapter = new AccountArrayAdapter(getContext(), android.R.layout.simple_spinner_dropdown_item, accounts);
         spinner.setAdapter(arrayAdapter);
 

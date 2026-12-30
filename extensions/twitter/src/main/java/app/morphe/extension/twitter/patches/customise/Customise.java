@@ -243,6 +243,7 @@ public class Customise {
             if(choices.isEmpty()) return inp;
 
             List list2 = new ArrayList<>(inp);
+            Object topTab = null;
             Iterator itr = inp.iterator();
 
             while (itr.hasNext()) {
@@ -250,11 +251,14 @@ public class Customise {
                 Class<?> clazz = obj.getClass();
                 Field field = clazz.getDeclaredField("a");
                 int itemVal = (int) field.get(obj);
+                if(itemVal == 0) topTab = obj;
                 if(choices.contains(String.valueOf(itemVal))){
                     list2.remove(obj);
                 }
             }
-            return list2;
+            // The search results screen is blank without any tab, so Top always stays.
+            if(list2.isEmpty() && topTab != null) list2.add(topTab);
+            return list2.isEmpty() ? inp : list2;
         }catch (Exception e){
             logger(e);
         }

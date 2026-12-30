@@ -153,7 +153,7 @@ public class BottomSheetBuilder {
             String link = tweet.getTweetLink();
 
             Intent intent = new Intent("com.twitter.app.dm.DMActivity");
-            intent.setPackage("com.twitter.android");
+            intent.setPackage(ctx.getPackageName());
 
             intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             intent.setAction(Intent.ACTION_SEND);

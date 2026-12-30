@@ -43,11 +43,26 @@ public class Pref {
     public static void setLatestChangelogVersion(String version){
         Utils.setStringPref(Settings.LAST_CHANGELOG_VERSION.key,version);
     }
+    /*
+     * The changelog (hundreds of KB of HTML) lives in a cache file: in the settings file it was parsed on every cold
+     * start before the first setting could be read, and rewritten with every settings change.
+     */
+    private static java.io.File changelogFile() {
+        return new java.io.File(app.morphe.extension.shared.Utils.getContext().getCacheDir(), "piko_changelog.html");
+    }
     public static String getChangelog(){
-        return Utils.getStringPref(Settings.LAST_CHANGELOG);
+        try {
+            return new String(java.nio.file.Files.readAllBytes(changelogFile().toPath()), java.nio.charset.StandardCharsets.UTF_8);
+        } catch (Throwable t) {
+            return Settings.LAST_CHANGELOG.defaultValue;
+        }
     }
     public static void setChangelog(String msg){
-        Utils.setStringPref(Settings.LAST_CHANGELOG.key,msg);
+        try {
+            java.nio.file.Files.write(changelogFile().toPath(), msg.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        } catch (Throwable t) {
+            app.morphe.extension.crimera.PikoUtils.logger(t);
+        }
     }
 
     public static float setPostFontSize() {
@@ -149,6 +164,18 @@ public class Pref {
 
     public static boolean redirect(TabLayout$g g) {return Utils.redirect(g);}
 
+    public static boolean appLock() {
+        return Utils.getBooleanPref(Settings.MISC_APP_LOCK);
+    }
+
+    public static long appLockTimeoutMillis() {
+        try {
+            return Math.max(0L, Long.parseLong(Utils.getStringPref(Settings.MISC_APP_LOCK_TIMEOUT).trim())) * 60_000L;
+        } catch (NumberFormatException e) {
+            return 0L;
+        }
+    }
+
     public static void blockUpdateScreen(View view) {
         if (Utils.getBooleanPref(Settings.MISC_BLOCK_UPDATE_SCREEN) && view != null) {
             if (view.getParent() instanceof ViewGroup container &&
@@ -166,7 +193,7 @@ public class Pref {
     }
 
     public static boolean isChirpFontEnabled() {
-        return Utils.getBooleanPref(Settings.MISC_FONT);
+        return !Utils.getBooleanPref(Settings.MISC_FONT);
     }
 
     public static boolean unShortUrl() {

@@ -80,7 +80,7 @@ public class ImportExportLoginTokenPatch {
                 return;
             }
 
-            Account account = new Account(userName, "com.twitter.android.auth.login");
+            Account account = new Account(userName, ResourceUtils.getString("account_type"));
             Bundle newUserData = new Bundle();
             JSONObject userData = accountJson.getJSONObject("userdata");
             Iterator<String> itr = userData.keys();
