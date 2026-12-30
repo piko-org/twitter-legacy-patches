@@ -1,3 +1,22 @@
+## [3.14.0](https://github.com/piko-org/twitter-legacy-patches/compare/v3.13.1...v3.14.0) (2026-12-30)
+
+### 🐛 Bug Fixes
+
+* **Twitter:** Force HD skips video variants the device can't decode ([7724490](https://github.com/piko-org/twitter-legacy-patches/commit/7724490c29741fedef49f02242d40d6af5ebd5b8))
+* **Twitter:** force translation not applied while community notes are hidden ([817b3fa](https://github.com/piko-org/twitter-legacy-patches/commit/817b3facb2babab322f777d726f14da5d3524747))
+* **Twitter:** keep the Top tab when every search tab is hidden ([6373570](https://github.com/piko-org/twitter-legacy-patches/commit/637357036d0dba5e715460d699df88ef880c3d47))
+* **Twitter:** Make Disable chirp font turn the font off ([a09f80d](https://github.com/piko-org/twitter-legacy-patches/commit/a09f80da8c19ac414ff0083ea140c91a9d7526e9))
+* **Twitter:** native downloader keeps the image's format ([4ea041e](https://github.com/piko-org/twitter-legacy-patches/commit/4ea041e3a600ea986f683e2dbb69f45fb4c75643))
+* **Twitter:** never hide every search tab ([84e2aeb](https://github.com/piko-org/twitter-legacy-patches/commit/84e2aeb38e4fcf310f26833d87121665e0dc2da7))
+* **Twitter:** post source label: one request per post, no network call under the UI's lock ([fb1d63d](https://github.com/piko-org/twitter-legacy-patches/commit/fb1d63d364b2bb546818f54740198967a721e60f))
+* **Twitter:** Use native PiP when "Force PiP mode" is on ([6538f1b](https://github.com/piko-org/twitter-legacy-patches/commit/6538f1bfaea4e14e58d41af616516c74aafd9682))
+
+### ✨ New Features
+
+* **Twitter:** Add App lock patch ([f2e4d6f](https://github.com/piko-org/twitter-legacy-patches/commit/f2e4d6f713dec4986c7213623b321efbeff6d415))
+* **Twitter:** Add Clone patch ([70505cb](https://github.com/piko-org/twitter-legacy-patches/commit/70505cb6427da13f074cb31920e13a8cfa30ef61))
+* **Twitter:** Remove share tracking params from shared links ([2b123a4](https://github.com/piko-org/twitter-legacy-patches/commit/2b123a42dd72a9217fd1e1c3dac9da14338ff7dd))
+
 ## [3.13.1](https://github.com/piko-org/twitter-legacy-patches/compare/v3.13.0...v3.13.1) (2026-12-27)
 
 ### 🐛 Bug Fixes

@@ -74,9 +74,9 @@ To patch with Twitter version 11.88 to 12.4, you must include patches from anoth
 ## ⚙️ Patch Details
 
 <!-- PATCHES_START -->
-> **[v3.13.1](https://github.com/piko-org/twitter-legacy-patches/releases/tag/v3.13.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;77 patches total
+> **[v3.14.0](https://github.com/piko-org/twitter-legacy-patches/releases/tag/v3.14.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;80 patches total
 <details>
-<summary>📦 Twitter&nbsp;&nbsp;•&nbsp;&nbsp;77 patches</summary>
+<summary>📦 Twitter&nbsp;&nbsp;•&nbsp;&nbsp;80 patches</summary>
 <br>
 
 **🎯 Supported versions:**
@@ -87,11 +87,13 @@ To patch with Twitter version 11.88 to 12.4, you must include patches from anoth
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
 | [Add ability to copy media link](#add-ability-to-copy-media-link) |  |  |
+| [App lock](#app-lock) | Adds an option to ask for your fingerprint, face or screen lock when the app opens and when you return to it |  |
 | [Block redirecting to X Lite](#block-redirecting-to-x-lite) | Blocks redirecting to the new X Android UI on launch |  |
 | [Block update screen](#block-update-screen) | Blocks the 'This app is out of date' update screen from being shown on launch |  |
 | [Bring back twitter](#bring-back-twitter) | Bring back old twitter logo and name |  |
 | [Change app icon](#change-app-icon) |  |  |
 | [Clear tracking params](#clear-tracking-params) | Removes tracking parameters when sharing links |  |
+| [Clone](#clone) | Changes the package name and the app name, so the patched app can be installed alongside the original or another patched X. | • Package name<br>• App name |
 | [Control video auto scroll](#control-video-auto-scroll) | Control video auto scroll in immersive view |  |
 | [Custom download folder](#custom-download-folder) | Change the download directory for video downloads |  |
 | [Custom emoji font](#custom-emoji-font) | Customise emoji font style |  |
@@ -115,7 +117,7 @@ To patch with Twitter version 11.88 to 12.4, you must include patches from anoth
 | [Disable chirp font](#disable-chirp-font) |  |  |
 | [Download patch](#download-patch) | Unlocks the ability to download videos and gifs from Twitter |  |
 | [Dynamic color](#dynamic-color) | Replaces the default Twitter Blue with the user's Material You palette. |  |
-| [Enable PiP mode automatically](#enable-pip-mode-automatically) | Enables PiP mode when you close the app |  |
+| [Enable PiP mode automatically](#enable-pip-mode-automatically) | Uses Android's picture-in-picture instead of X's floating window, and enters it when you leave the app |  |
 | [Enable Undo Posts](#enable-undo-posts) | Enables ability to undo posts before posting |  |
 | [Enable debug menu for posts](#enable-debug-menu-for-posts) |  |  |
 | [Enable force HD videos](#enable-force-hd-videos) | Videos will be played in highest quality always |  |
@@ -152,6 +154,7 @@ To patch with Twitter version 11.88 to 12.4, you must include patches from anoth
 | [Remove Ads](#remove-ads) | Removed promoted posts, trends and google ads |  |
 | [Remove premium upsell](#remove-premium-upsell) | Removes premium upsells |  |
 | [Remove search suggestions](#remove-search-suggestions) | Hide/Remove search suggestion in explore section |  |
+| [Remove share tracking params](#remove-share-tracking-params) | Removes the a= and s= attribution parameters from shared post links |  |
 | [Remove view count](#remove-view-count) | Removes the view count from the bottom of tweets |  |
 | [Restore legacy follower lists](#restore-legacy-follower-lists) | Restores the legacy follower and following list screen. |  |
 | [Round off numbers](#round-off-numbers) | Enable or disable rounding off numbers |  |

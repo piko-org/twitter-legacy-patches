@@ -1,10 +1,37 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "3.13.1",
+  "version": "3.14.0",
   "patches": [
     {
       "name": "Add ability to copy media link",
       "description": null,
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.twitter.android",
+          "name": "Twitter",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#000000",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "12.19.1-release.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "App lock",
+      "description": "Adds an option to ask for your fingerprint, face or screen lock when the app opens and when you return to it",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -163,6 +190,52 @@
         }
       ],
       "options": []
+    },
+    {
+      "name": "Clone",
+      "description": "Changes the package name and the app name, so the patched app can be installed alongside the original or another patched X.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.twitter.android",
+          "name": "Twitter",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#000000",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "12.19.1-release.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "packageName",
+          "title": "Package name",
+          "description": "A new package name for the patched app.",
+          "required": true,
+          "type": "java.lang.String (Kotlin reflection is not available)",
+          "default": "com.twitter.android.legacy",
+          "values": null
+        },
+        {
+          "key": "appName",
+          "title": "App name",
+          "description": "A new app name (label). Entering \"X\" will skip changing the app name.",
+          "required": true,
+          "type": "java.lang.String (Kotlin reflection is not available)",
+          "default": "Twitter Legacy",
+          "values": null
+        }
+      ]
     },
     {
       "name": "Control video auto scroll",
@@ -787,7 +860,7 @@
     },
     {
       "name": "Enable PiP mode automatically",
-      "description": "Enables PiP mode when you close the app",
+      "description": "Uses Android's picture-in-picture instead of X's floating window, and enters it when you leave the app",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -1786,6 +1859,33 @@
     {
       "name": "Remove search suggestions",
       "description": "Hide/Remove search suggestion in explore section",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.twitter.android",
+          "name": "Twitter",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#000000",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "12.19.1-release.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Remove share tracking params",
+      "description": "Removes the a= and s= attribution parameters from shared post links",
       "default": true,
       "category": null,
       "compatiblePackages": [
