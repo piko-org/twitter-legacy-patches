@@ -142,6 +142,18 @@
     <string name="piko_block_redirecting_to_x_lite">Bloquear o redirecionamento para o X Lite</string>
     <string name="piko_pref_block_update_screen">Bloquear tela de atualização</string>
     <string name="piko_pref_block_update_screen_desc">Bloqueia a tela de atualização \'Este aplicativo está desatualizado\' de ser exibida ao iniciar</string>
+    <string name="piko_pref_app_lock">Bloqueio de aplicativo</string>
+    <string name="piko_pref_app_lock_desc">Solicita sua impressão digital, reconhecimento facial ou bloqueio de tela ao abrir e ao retornar ao aplicativo. A pré-visualização nos aplicativos recentes permanece em branco enquanto essa opção estiver ativada. Requer um bloqueio de tela no seu dispositivo</string>
+    <string name="piko_pref_app_lock_timeout">Tranque novamente depois</string>
+    <string name="piko_app_lock_timeout_immediately">Agora mesmo</string>
+    <string name="piko_app_lock_timeout_1">Após 1 minuto</string>
+    <string name="piko_app_lock_timeout_5">Após 5 minutos</string>
+    <string name="piko_app_lock_timeout_15">Após 15 minutos</string>
+    <string name="piko_app_lock_title">%s está bloqueado</string>
+    <string name="piko_app_lock_prompt">Desbloquear %s</string>
+    <string name="piko_app_lock_unlock">Desbloquear</string>
+    <string name="piko_app_lock_use_screen_lock">Use o bloqueio de tela</string>
+    <string name="piko_app_lock_no_screen_lock">Configure um bloqueio de tela no seu dispositivo para usar o Bloqueio de Aplicativos</string>
     <!-- Feature flags Settings -->
     <string name="piko_title_feature_flags">Feature flags</string>
     <string name="piko_pref_feature_flags">Adicionar feature flags</string>
