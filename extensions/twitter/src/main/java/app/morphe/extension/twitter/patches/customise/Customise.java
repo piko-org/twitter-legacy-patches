@@ -254,7 +254,8 @@ public class Customise {
                     list2.remove(obj);
                 }
             }
-            return list2;
+            // With every tab hidden, the search results screen would be blank.
+            return list2.isEmpty() ? inp : list2;
         }catch (Exception e){
             logger(e);
         }
