@@ -14,12 +14,9 @@
 
 </div>
 
-These are the patches for the old (pre-NewX) Twitter app, split out of [Piko](https://github.com/crimera/piko)
-with their history. For NewX and Instagram, use Piko.
+These patches are for the old Twitter app (12.19.1) only. For newer Twitter versions and Instagram, use [Piko](https://github.com/crimera/piko).
 
 ## 🕹️ Usage
-
-Starting with patches v3.0.0, Piko patches use [Morphe](https://morphe.software).
 
 ### Morphe Manager
 
@@ -39,37 +36,6 @@ Then patch Twitter:
 ```sh
 java -jar cli.jar patch --patches patches.mpp input.apkm
 ```
-
-### X-Shim
-
-Starting with version `12.5.0-release.0`, X-Shim is **no longer required** to log in to Twitter or use XChat.
-
-<details>
-
-<summary>Open old information</summary>
-
-<del>
-
-To patch with Twitter version 11.88 to 12.4, you must include patches from another repo/project called [X-Shim](https://gitlab.com/inotia00/x-shim) developed by [@inotia00](https://github.com/inotia00)
-
-[➕ Add X-Shim to Morphe](https://morphe.software/add-source?gitlab=inotia00/x-shim)
-
-⚠️Important steps⚠️
-* Enable `expert mode` in Morphe Manager.
-* You must select all patches from the X Shim bundle and recommended/preferred patches from Piko. **DO NOT INCLUDE** patches from any other bundles.
-* Select "Proceed anyway" at the prompt warning of using multiple bundles.
-
-⚠️Additional Context⚠️
-
-* An active internet connection is required during patching.
-* XChat decryption and XChat video calls work. 
-* The X Shim patch only adds a compatibility shim layer and pairip is not removed.
-
-> For an up-to-date patching guide, [follow this Reddit guide](https://www.reddit.com/r/MorpheApp/comments/1r4xt24/x_twitter_can_now_be_patched_with_piko_patches/).
-
-</del>
-
-</details>
 
 ## ⚙️ Patch Details
 
@@ -177,7 +143,7 @@ To build Piko patches, follow the [Morphe documentation](https://github.com/Morp
 
 ## Contributing
 
-Thank you for considering contributing to Piko.
+Thank you for considering contributing.
 
 - If you plan to add a new feature, it is recommended to open a [discussion](https://github.com/crimera/piko/discussions)
 to discuss the feature with the maintainers of Piko beforehand. This will help you determine whether
