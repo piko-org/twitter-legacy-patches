@@ -822,7 +822,7 @@ public class ScreenBuilder {
             addPreference(category,
                     helper.multiSelectListPref(
                             str("piko_pref_customisation_searchtabs"),
-                            str("piko_pref_app_restart_rec"),
+                            str("piko_pref_customisation_searchtabs_desc"),
                             Settings.CUSTOM_SEARCH_TABS
                     )
             );
