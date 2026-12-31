@@ -19,6 +19,8 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Environment;
 import android.text.TextUtils;
+import android.view.HapticFeedbackConstants;
+import android.view.View;
 import android.widget.LinearLayout;
 import android.util.TypedValue;
 
@@ -336,6 +338,31 @@ public class Utils {
                     postDownload(filename, tempFile, file, intent, downloadId, this, url, mediaName, ext);
                 }
             }, new IntentFilter(DownloadManager.ACTION_DOWNLOAD_COMPLETE));
+        }
+    }
+
+    /**
+     * Triggers haptic feedback for the post actions that used X's native action haptics.
+     * Only like, repost and bookmark actions are matched so unrelated actions keep their
+     * existing behavior.
+     */
+    public static void performActionHaptic(View view, Object action) {
+        if (view == null || !(action instanceof Enum)) return;
+
+        switch (((Enum<?>) action).name()) {
+            case "Favorite":
+            case "SoftUserFavorite":
+            case "Retweet":
+            case "SoftUserRetweet":
+            case "ProtectedRetweetEdu":
+            case "AddToBookmarks":
+            case "RemoveFromBookmarks":
+            case "AddRemoveBookmarks":
+            case "SoftUserBookmark":
+                view.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
+                break;
+            default:
+                break;
         }
     }
 
