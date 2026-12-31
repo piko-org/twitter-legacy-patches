@@ -44,6 +44,7 @@ public class ButtonPressHandler {
                 ReaderModeUtils.launchReaderMode(context, tweetObject);
 
             } else if (buttonCheck(buttonPressed, "Download")) {
+                app.morphe.extension.twitter.Utils.performHapticFeedback(context);
                 NativeDownloader.downloader(context, tweetObject);
 
             } else if (buttonCheck(buttonPressed, "Translate")) {

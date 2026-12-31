@@ -4,6 +4,7 @@ import android.content.Context;
 import android.content.res.ColorStateList;
 import android.graphics.drawable.Drawable;
 import android.view.Gravity;
+import android.view.HapticFeedbackConstants;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewParent;
@@ -283,6 +284,7 @@ public class InlineDownloadButton {
 
             downloadContainer.setOnClickListener(v -> {
                 try {
+                    v.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
                     Object tweet = readField(inlineActionBar, getTweetFieldName());
                     if (tweet == null) {
                         Utils.showToastShort("No tweet data");
@@ -297,6 +299,7 @@ public class InlineDownloadButton {
 
             downloadContainer.setOnLongClickListener(v -> {
                 try {
+                    v.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
                     Object tweet = readField(inlineActionBar, getTweetFieldName());
                     if (tweet == null) {
                         Utils.showToastShort("No tweet data");
