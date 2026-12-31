@@ -7,10 +7,12 @@
 package app.morphe.extension.twitter;
 
 import android.annotation.SuppressLint;
+import android.app.Activity;
 import android.app.AlertDialog;
 import android.app.DownloadManager;
 import android.content.BroadcastReceiver;
 import android.content.Context;
+import android.content.ContextWrapper;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.res.Configuration;
@@ -19,6 +21,9 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Environment;
 import android.text.TextUtils;
+import android.view.HapticFeedbackConstants;
+import android.view.View;
+import android.view.Window;
 import android.widget.LinearLayout;
 import android.util.TypedValue;
 
@@ -336,6 +341,37 @@ public class Utils {
                     postDownload(filename, tempFile, file, intent, downloadId, this, url, mediaName, ext);
                 }
             }, new IntentFilter(DownloadManager.ACTION_DOWNLOAD_COMPLETE));
+        }
+    }
+
+    /**
+     * Triggers the standard key-press haptic feedback on the given view.
+     * {@link View#performHapticFeedback(int)} respects the system haptic settings
+     * and does not require the VIBRATE permission.
+     */
+    public static void performHapticFeedback(View view) {
+        if (view != null) {
+            view.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
+        }
+    }
+
+    /**
+     * Triggers haptic feedback on the decor view of the activity bound to the given context.
+     * Useful for hooks that receive a context but not the pressed view.
+     */
+    public static void performHapticFeedback(Context context) {
+        if (context == null) return;
+
+        Context current = context;
+        while (current instanceof ContextWrapper wrapper) {
+            if (current instanceof Activity activity) {
+                Window window = activity.getWindow();
+                performHapticFeedback(window != null ? window.getDecorView() : null);
+                return;
+            }
+            Context baseContext = wrapper.getBaseContext();
+            if (baseContext == current) return;
+            current = baseContext;
         }
     }
 

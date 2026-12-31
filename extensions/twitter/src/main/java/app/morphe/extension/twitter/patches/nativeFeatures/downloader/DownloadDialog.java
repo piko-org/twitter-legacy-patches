@@ -22,6 +22,7 @@ import android.text.TextUtils;
 import android.util.Pair;
 import android.util.TypedValue;
 import android.view.Gravity;
+import android.view.HapticFeedbackConstants;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
@@ -160,7 +161,10 @@ public class DownloadDialog {
         TypedValue outValue = new TypedValue();
         context.getTheme().resolveAttribute(android.R.attr.selectableItemBackground, outValue, true);
         row.setBackgroundResource(outValue.resourceId);
-        row.setOnClickListener(v -> downloadFile(item));
+        row.setOnClickListener(v -> {
+            v.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
+            downloadFile(item);
+        });
 
         // Text container for Title + Subtitle
         LinearLayout textContainer = new LinearLayout(context);
@@ -267,7 +271,10 @@ public class DownloadDialog {
         imageButton.setClickable(true);
         imageButton.setFocusable(true);
 
-        imageButton.setOnClickListener(v -> onClick.run());
+        imageButton.setOnClickListener(v -> {
+            v.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
+            onClick.run();
+        });
         return imageButton;
     }
 
